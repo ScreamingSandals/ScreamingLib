@@ -272,6 +272,7 @@ public class BukkitFeature {
     public static final @NotNull PlatformFeature SOUND_KEYED = PlatformFeature.of(() -> Reflect.hasMethod("org.bukkit.Sound", "getKey"));
     public static final @NotNull PlatformFeature SOUND_INTERFACE = PlatformFeature.of(() -> Reflect.hasAsInterface("org.bukkit.Sound"));
     public static final @NotNull PlatformFeature HAS_PAPER_CONFIG = PlatformFeature.of(() -> Reflect.hasMethod(org.bukkit.Server.Spigot.class, "getPaperConfig"));
+    public static final @NotNull PlatformFeature HAS_PAPER_SERVER_CONFIGURATION = PlatformFeature.of(() -> Reflect.has("io.papermc.paper.configuration.ServerConfiguration") && Reflect.hasMethod("io.papermc.paper.configuration.ServerConfiguration", "isProxyEnabled"));
     public static final @NotNull PlatformFeature COLORED_BEDS = PlatformFeature.of(() -> Version.isVersion(1, 12));
     public static final @NotNull PlatformFeature OFF_HAND = PlatformFeature.of(() -> Version.isVersion(1, 9));
     public static final @NotNull PlatformFeature ENTITY_POSE = PlatformFeature.of(() -> Reflect.has("org.bukkit.entity.Pose"));

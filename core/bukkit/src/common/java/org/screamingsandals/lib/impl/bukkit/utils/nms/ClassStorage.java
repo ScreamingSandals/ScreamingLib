@@ -55,6 +55,7 @@ public class ClassStorage {
 		public static final Class<?> CraftItemStack = Reflect.getClassSafe(CB_PACKAGE + ".inventory.CraftItemStack");
 		public static final Class<?> CraftMagicNumbers = Reflect.getClassSafe(CB_PACKAGE + ".util.CraftMagicNumbers");
 		public static final Class<?> CraftSound = Reflect.getClassSafe(CB_PACKAGE + ".CraftSound");
+		public static final Class<?> PaperGlobalConfiguration = Reflect.getClassSafe("io.papermc.paper.configuration.GlobalConfiguration");
 	}
 
 	public static Object getMinecraftServerObject() {

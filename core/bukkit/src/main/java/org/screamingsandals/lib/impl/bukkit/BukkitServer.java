@@ -577,6 +577,24 @@ public class BukkitServer extends Server {
 
     @Override
     public @NotNull ProxyType getProxyType0() {
+        if (BukkitFeature.HAS_PAPER_SERVER_CONFIGURATION.isSupported()) {
+            // 26.4+ Paper removed SpigotConfig, so we have to rely on ServerConfiguration to check if proxy is in use
+            // and related internals to tell us if Velocity specifically is in use
+            if (Bukkit.getServerConfig().isProxyEnabled()) {
+                if (ClassStorage.CB.PaperGlobalConfiguration != null) {
+                    var velocityEnabled = Reflect.fastInvokeResulted(ClassStorage.CB.PaperGlobalConfiguration, "get")
+                            .getFieldResulted("proxies")
+                            .getFieldResulted("velocity")
+                            .getField("enabled");
+                    if (velocityEnabled instanceof Boolean && (Boolean) velocityEnabled) {
+                        return ProxyType.VELOCITY;
+                    }
+                }
+                return ProxyType.BUNGEE;
+            }
+            return ProxyType.NONE;
+        }
+
         // Bukkit#spigot() exists in 1.9.4, verified with https://helpch.at/docs/1.9.4/org/bukkit/Bukkit.html#spigot()
         // Server.Spigot#getPaperConfig() exists in 1.9.4, verified with https://github.com/PaperMC/Paper/blob/ver/1.9.4/Spigot-Server-Patches/0005-Timings-v2.patch#L995
         // Server.Spigot#getConfig() exists in 1.9.4 and resolves to org.spigotmc.SpigotConfig#config in 1.9.4 and latest
