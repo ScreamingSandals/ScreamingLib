@@ -53,6 +53,9 @@ public class ClientboundTeleportEntityPacket extends AbstractPacket {
             }
             writer.writeFloat(location.getYaw());
             writer.writeFloat(location.getPitch());
+            if (writer.protocol() >= ProtocolVersions.V26_4) {
+                writer.writeFloat(0); // yHeadRot
+            }
         } else {
             writer.writeByteRotation(location);
         }

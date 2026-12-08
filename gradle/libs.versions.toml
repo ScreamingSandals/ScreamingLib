@@ -1,6 +1,6 @@
 [versions]
 # platforms
-paper = "26.3.build.46-alpha"
+paper = "26.4.build.50-alpha"
 paper-support_1_21_3 = "1.21.3-R0.1-SNAPSHOT"
 paper-support_1_21_1 = "1.21.1-R0.1-SNAPSHOT"
 paper-support_1_20_6 = "1.20.6-R0.1-SNAPSHOT"
@@ -52,7 +52,7 @@ junit-platform = "1.10.2"
 screaming-plugin-builder = "2.0.0"
 lombok = "9.2.0"
 takenaka = "1.2.1-SNAPSHOT"
-mappings = "1.8.8+26.3"
+mappings = "1.8.8+26.4"
 
 [libraries]
 javapoet = { group = "com.squareup", name = "javapoet", version.ref = "javapoet" }

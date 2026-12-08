@@ -22,6 +22,7 @@ import org.bukkit.Registry;
 import org.jetbrains.annotations.NotNull;
 import org.screamingsandals.lib.Server;
 import org.screamingsandals.lib.impl.bukkit.compat.v1_21_1.SoundCompat;
+import org.screamingsandals.lib.impl.bukkit.compat.v1_21_3.SpigotConfigCompat;
 import org.screamingsandals.lib.impl.bukkit.entity.BukkitPlayer;
 import org.screamingsandals.lib.impl.bukkit.player.GenericCommandSender;
 import org.screamingsandals.lib.impl.bukkit.spectator.bossbar.BukkitBossBar1_8;
@@ -595,20 +596,7 @@ public class BukkitServer extends Server {
             return ProxyType.NONE;
         }
 
-        // Bukkit#spigot() exists in 1.9.4, verified with https://helpch.at/docs/1.9.4/org/bukkit/Bukkit.html#spigot()
-        // Server.Spigot#getPaperConfig() exists in 1.9.4, verified with https://github.com/PaperMC/Paper/blob/ver/1.9.4/Spigot-Server-Patches/0005-Timings-v2.patch#L995
-        // Server.Spigot#getConfig() exists in 1.9.4 and resolves to org.spigotmc.SpigotConfig#config in 1.9.4 and latest
-        // verified with https://github.com/PaperMC/Paper/blob/ver/1.9.4/Spigot-Server-Patches/0005-Timings-v2.patch#L991
-        // and https://github.com/PaperMC/Paper/blob/master/patches/server/0010-Timings-v2.patch#L1727
-        if (BukkitFeature.HAS_PAPER_CONFIG.isSupported()) {
-            if (Bukkit.spigot().getPaperConfig().getBoolean("settings.velocity-support.enabled", false)) {
-                return ProxyType.VELOCITY;
-            }
-            if (Bukkit.spigot().getPaperConfig().getBoolean("proxies.velocity.enabled", false)) { // new paper versions
-                return ProxyType.VELOCITY;
-            }
-        }
-        return Bukkit.spigot().getConfig().getBoolean("settings.bungeecord",false) ? ProxyType.BUNGEE : ProxyType.NONE;
+        return SpigotConfigCompat.getProxyType();
     }
 
     @Override

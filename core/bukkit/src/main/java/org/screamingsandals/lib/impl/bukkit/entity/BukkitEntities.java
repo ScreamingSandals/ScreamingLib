@@ -133,6 +133,7 @@ import org.screamingsandals.lib.impl.bukkit.entity.monster.skeleton.BukkitStray1
 import org.screamingsandals.lib.impl.bukkit.entity.monster.skeleton.BukkitWitherSkeleton1_11;
 import org.screamingsandals.lib.impl.bukkit.entity.monster.skeleton.BukkitWitherSkeleton1_8;
 import org.screamingsandals.lib.impl.bukkit.entity.monster.zombie.BukkitDrowned;
+import org.screamingsandals.lib.impl.bukkit.entity.monster.zombie.BukkitFrostbite;
 import org.screamingsandals.lib.impl.bukkit.entity.monster.zombie.BukkitHusk1_10;
 import org.screamingsandals.lib.impl.bukkit.entity.monster.zombie.BukkitHusk1_11;
 import org.screamingsandals.lib.impl.bukkit.entity.monster.zombie.BukkitZombie;
@@ -151,6 +152,7 @@ import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitFireball;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitFireworkRocket;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitFishingBobber;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitHurtingProjectileEntity;
+import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitIceBall;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitLargeFireball;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitLlamaSpit;
 import org.screamingsandals.lib.impl.bukkit.entity.projectile.BukkitProjectileEntity;
@@ -521,6 +523,11 @@ public class BukkitEntities extends Entities {
                         if (BukkitFeature.ENTITY_DROWNED.isSupported()) {
                             if (entity instanceof org.bukkit.entity.Drowned) {
                                 return new BukkitDrowned((org.bukkit.entity.Drowned) entity);
+                            }
+                        }
+                        if (BukkitFeature.ENTITY_FROSTBITE.isSupported()) {
+                            if (entity instanceof org.bukkit.entity.Frostbite) {
+                                return new BukkitFrostbite((org.bukkit.entity.Frostbite) entity);
                             }
                         }
                         if (BukkitFeature.NORMAL_ENTITY_RESOURCE_LOCATIONS.isSupported()) {
@@ -942,6 +949,12 @@ public class BukkitEntities extends Entities {
             }
 
             if (BukkitFeature.ENTITY_THROWABLE_PROJECTILE.isSupported()) {
+                if (BukkitFeature.ENTITY_ICE_BALL.isSupported()) {
+                    if (entity instanceof org.bukkit.entity.IceBall) {
+                        return new BukkitIceBall((org.bukkit.entity.IceBall) entity);
+                    }
+                }
+
                 if (entity instanceof org.bukkit.entity.ThrowableProjectile) {
                     return new BukkitThrowableProjectileEntity((org.bukkit.entity.ThrowableProjectile) entity);
                 }

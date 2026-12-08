@@ -27,4 +27,5 @@ public class ProtocolVersions {
     public static final int V1_21_9 = 773;
     public static final int V26_2 = 776;
     public static final int V26_3 = 777;
+    public static final int V26_4 = 778;
 }
